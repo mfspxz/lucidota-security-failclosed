@@ -5,6 +5,8 @@
 //! tamper-evident. Unknown principals, unknown actions, rule conflicts:
 //! all deny. There is no "allow" path that isn't an explicit rule match.
 
+mod organelle;
+
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
