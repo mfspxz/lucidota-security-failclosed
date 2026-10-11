@@ -248,21 +248,21 @@ mod tests {
         // governed allow
         let out = host.call(&ctx, "fd", "decide", req("governor", "claim", "lease/*"))
             .expect("decide call");
-        assert_eq!(out["verdict"], "Allow");
+        assert_eq!(out.output["verdict"], "Allow");
         // default deny on unknown
         let out = host.call(&ctx, "fd", "decide", req("mallory", "claim", "lease/1"))
             .expect("decide call");
-        assert_eq!(out["verdict"], "Deny");
-        assert!(out["receipt"]["hash"].as_str().unwrap().len() >= 32);
+        assert_eq!(out.output["verdict"], "Deny");
+        assert!(out.output["receipt"]["hash"].as_str().unwrap().len() >= 32);
 
         // chain verifies across both decisions
         let v = host.call(&ctx, "fd", "verify", serde_json::json!({})).expect("verify");
-        assert_eq!(v["ok"], true);
-        assert_eq!(v["receipts"], 2);
+        assert_eq!(v.output["ok"], true);
+        assert_eq!(v.output["receipts"], 2);
 
         // receipts list = checkpoint payload
         let rs = host.call(&ctx, "fd", "receipts", serde_json::json!({})).expect("receipts");
-        assert_eq!(rs.as_array().unwrap().len(), 2);
+        assert_eq!(rs.output.as_array().unwrap().len(), 2);
 
         // missing capability -> fail-closed at the host gate
         let ctx_nocap = CallContext::new("fc-test-nocap", vec![]);
