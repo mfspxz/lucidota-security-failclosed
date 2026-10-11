@@ -1,8 +1,11 @@
 //! sec-005 Fail-closed framework.
 //!
 //! Deny-by-default policy engine. Every decision emits a receipt chained
-//! by BLAKE3 (prev_hash || decision_bytes), so the decision log is
-//! tamper-evident. Unknown principals, unknown actions, rule conflicts:
+//! by BLAKE3 (prev_hash || decision_bytes); `verify_chain()` detects any
+//! edit, deletion, or reorder of the in-memory receipt log. R-3 honesty:
+//! the chain is process-scoped — without an out-of-band head copy it is NOT
+//! tamper-evident across restarts or against the machine owner (see
+//! BOUNDS.md). Unknown principals, unknown actions, rule conflicts:
 //! all deny. There is no "allow" path that isn't an explicit rule match.
 
 mod organelle;
