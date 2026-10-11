@@ -74,3 +74,15 @@ None. No standing findings.
 
 ## Re-attack wave, lane 2 (2026-10-10)
 Mutated re-attack (redteam/tests/reattack_wave2.rs): A9 name-confusion HELD — 7/7 confusable principals (case/space/zero-width/empty) denied; exact-match control allowed.
+
+## BRUTAL-AUDIT ROLLOUT ROUND 3 — LANE 6 (2026-10-10)
+
+**Scope:** CallOk migration for the 6 security crates round 2 deliberately left
+for their owners (in-flight WIP).
+
+**This repo:**
+- Commit(s): 371b9d7
+- Tests: 12/12
+- Change: CallOk API: X[".."] => X.output[".."], X.as_array() => X.output.as_array() (6 sites, test-only).
+- Method: mechanical, test-only, zero behavior change. Selective staging;
+  the other lane's WIP (lib.rs docs, examples/) left unstaged and untouched.
